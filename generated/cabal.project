@@ -31,3 +31,12 @@ constraints: path +os-string
 constraints: stylish-haskell +ghc-lib
 -- Package coco requires text >= 2.14.
 constraints: any.text >= 2.1.4
+-- Package string-interpolate does not work with text-2.1.5, due to an
+-- ambiguous import (text 2.1.5 exports 'fromString' from two modules,
+-- with string-interpolate tragically importing both under the same name).
+-- Unfortunately string-interpolate has 100+ reverse deps, so for now we cap
+-- the text version.
+--
+-- Presumably either string-interpolate will be fixed or it (and all
+-- dependents) will drop out of stackage.
+constraints: any.text <2.1.5
